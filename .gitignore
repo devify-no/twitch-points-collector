@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+.output/
+.wxt/
+dist/
+*.tsbuildinfo
+*.log
+
+# Local browser configuration and test results
+web-ext.config.ts
+test-results/
+playwright-report/
+coverage/
+
+# Local notes and tools
+/AGENTS.md
+/.local/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+*.sw?
+
+# Credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+*.xpi

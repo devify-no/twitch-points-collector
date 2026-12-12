@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Channel Points Collector for Twitch</title>
+  </head>
+  <body>
+    <header>
+      <img width="40" height="40" src="/icon/48.png" alt="" />
+      <div>
+        <h1>Channel Points Collector</h1>
+        <small>For Twitch · Dev AS</small>
+      </div>
+    </header>
+    <main>
+      <section>
+        <label
+          ><span>Auto-claim bonuses</span
+          ><input id="enabled" type="checkbox" role="switch" disabled
+        /></label>
+        <p id="status" role="status">Loading…</p>
+      </section>
+      <section aria-label="Local statistics">
+        <dl>
+          <div>
+            <dt>Claim attempts</dt>
+            <dd id="total">—</dd>
+          </div>
+          <div>
+            <dt>Latest attempt</dt>
+            <dd id="latest">—</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer>
+      <span>Stored on this device</span
+      ><span>MIT · v<span id="version"></span></span>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

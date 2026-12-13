@@ -1,6 +1,6 @@
 {
   "name": "twitch-points-collector",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "author": "Dev AS",
   "description": "Automatically claims free Channel Points bonuses on Twitch.",

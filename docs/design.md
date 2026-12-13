@@ -15,3 +15,9 @@ Each click produces a random attempt ID. The background script checks the sender
 If a response is lost, the content script resends the same ID once after 250 ms. The background script recognises recent IDs even after a restart. Retrying a message never repeats the click. If both deliveries fail, the popup may undercount.
 
 The popup reads local storage and subscribes to changes. The counter measures automatic clicks. It cannot confirm how many points Twitch credited.
+
+## Observed balances
+
+The summary observer also watches text mutations. A unique visible balance-string node (data-test-selector or data-a-target) must hold an exact integer for 600 ms. Abbreviations, hidden or ambiguous nodes and unsupported routes break continuity. When navigation reuses a summary, collection of balances waits for a new summary to avoid attributing stale amounts. Pausing cancels pending readings.
+
+The background verifies each sample against the sender channel and serialises updates to a separate version 1 local points key. The first reading sets a baseline. Changes must start at the stored balance, preventing duplicate transitions across tabs. Overlapping changes can cancel out or be missed. Switching accounts within a channel can skew totals. No viewer identity is read. The popup uses local calendar days and the current and preceding 59 minute buckets. It never infers a cause or a credit from a click.

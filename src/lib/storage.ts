@@ -8,3 +8,9 @@ export const stats = storage.defineItem<Stats>("local:stats", {
   version: 1,
   defaultValue: empty,
 });
+
+import type { Points } from "./points";
+export const points = storage.defineItem<Points[]>("local:points", {
+  version: 1,
+  defaultValue: [],
+});

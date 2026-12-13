@@ -1,3 +1,4 @@
+import { balanceObserver } from "../features/collector/balance";
 import { collector } from "../features/collector/collector";
 import { enabled } from "../lib/storage";
 import { observe } from "../lib/state";
@@ -22,12 +23,20 @@ export default defineContentScript({
           );
       }, 250);
     }
+    const balance = balanceObserver((sample) => {
+      if (ctx.isValid)
+        return browser.runtime.sendMessage(sample).then(
+          (reply) => reply === true,
+          () => false,
+        );
+    });
     const tracker = collector(
       document,
       () => {
         void reportAttempt();
       },
       () => ctx.isValid,
+      balance.inspect,
     );
     const stop = observe(
       enabled,

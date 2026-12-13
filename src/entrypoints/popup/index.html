@@ -34,7 +34,16 @@
         </dl>
       </section>
       <section aria-labelledby="breakdown">
-        <h2 id="breakdown">By channel <span id="count"></span></h2>
+        <div class="heading">
+          <h2 id="breakdown">By channel <span id="count"></span></h2>
+          <select id="period" aria-label="Period for observed changes">
+            <option value="0">All time</option>
+            <option value="60">Last hour</option>
+            <option value="1">Today</option>
+            <option value="7">Last 7 days</option>
+          </select>
+        </div>
+        <p id="movement">Waiting for an exact Twitch balance</p>
         <div id="tools" hidden>
           <input
             type="search"
@@ -50,6 +59,9 @@
                 <th scope="col">
                   <button data-key="attempts">Attempts</button>
                 </th>
+                <th scope="col"><button data-key="up">Up</button></th>
+                <th scope="col"><button data-key="down">Down</button></th>
+                <th scope="col"><button data-key="balance">Balance</button></th>
                 <th scope="col">
                   <button data-key="latest">Last click</button>
                 </th>
@@ -58,6 +70,11 @@
             <tbody></tbody>
           </table>
         </div>
+        <p id="explain" hidden>
+          Up and Down show observed changes, including possible refunds.
+          Balances are last seen. Attempts are all-time. Bars show daily
+          increases over seven days.
+        </p>
         <p id="notice" role="status">Loading…</p>
       </section>
     </main>

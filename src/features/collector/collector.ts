@@ -4,15 +4,21 @@ export function collector(
   doc: Document,
   attempt: () => void,
   valid = () => true,
+  balance?: (root?: Element) => void,
 ) {
   const seen = new WeakSet<HTMLButtonElement>();
   let active = false;
   let lastAttempt = -Infinity;
   const roots = new Set<Element>();
   function inspect() {
-    if (!active || !valid() || roots.size !== 1) return;
+    if (!active || !valid()) return;
+    if (roots.size !== 1) {
+      balance?.();
+      return;
+    }
     const [root] = roots;
     if (!root?.matches(summary)) return;
+    balance?.(root);
     const button = candidate(root);
     if (!button || seen.has(button)) return;
     // Mark before dispatch. Twitch can synchronously replace a clicked button.
@@ -52,6 +58,7 @@ export function collector(
       detail.observe(root, {
         childList: true,
         subtree: true,
+        characterData: true,
         attributes: true,
         attributeFilter: [
           "class",
@@ -76,6 +83,7 @@ export function collector(
       discovery.disconnect();
       detail.disconnect();
       roots.clear();
+      balance?.();
     }
   }
   return { enable };

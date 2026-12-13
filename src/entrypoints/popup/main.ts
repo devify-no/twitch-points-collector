@@ -1,6 +1,6 @@
 import "./style.css";
-import { renderChannels } from "./channels";
-import { enabled, stats } from "../../lib/storage";
+import { renderChannels, renderPoints } from "./channels";
+import { enabled, stats, points } from "../../lib/storage";
 import { normalize, observe } from "../../lib/state";
 const toggle = document.querySelector<HTMLInputElement>("#enabled")!;
 const status = document.querySelector("#status")!;
@@ -14,6 +14,9 @@ function render(on: boolean) {
 function unavailable() {
   status.textContent = "Settings unavailable. Reopen the popup.";
 }
+observe(points, renderPoints, () => {
+  document.querySelector("#movement")!.textContent = "Balance data unavailable";
+});
 observe(enabled, render, unavailable);
 observe(
   stats,

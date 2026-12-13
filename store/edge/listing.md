@@ -10,7 +10,7 @@ Automatically claim free Channel Points bonuses in Twitch chat and review your l
 
 Open a Twitch stream with chat visible. The extension clicks recognised free bonus buttons automatically by default. Automation may conflict with Twitch’s terms.
 
-Pause auto-claiming across tabs at any time. Sort channels by name, automatic attempts or last click. Automatic clicks in Mod View count toward the same channel. Search appears at five channels. Twitch determines whether points are awarded. Interface changes can prevent detection.
+Pause auto-claiming across tabs at any time. Sort channels by name, automatic attempts or last click. Automatic clicks in Mod View count toward the same channel. Search appears at five channels. Review last seen balances and observed increases and decreases by hour, day, week or all time. Rounded balances and missed updates can leave gaps. Twitch determines whether points are awarded. Interface changes can prevent detection.
 
 Independent project. No affiliation with Twitch.
 
@@ -18,7 +18,7 @@ Independent project. No affiliation with Twitch.
 
 **Single purpose and privacy**
 
-Automatically claim free bonuses. Local storage saves preferences, channel names with attempt counts and last click times, overall totals and up to 32 random click IDs to prevent duplicate counts. The content script needs https://www.twitch.tv/* to locate the chat control as viewers switch channels. All statistics stay on the device. No analytics, remote code or data transfer.
+Automatically claim free bonuses. Local storage saves preferences, channel names with attempt counts and last click times, overall totals, visible balances, timestamps, minute and daily changes even without clicks, and up to 32 random click IDs to prevent duplicate counts. The content script needs https://www.twitch.tv/* to locate the chat control as viewers switch channels. All statistics stay on the device. No analytics, remote code or data transfer.
 
 **Reviewer notes**
 

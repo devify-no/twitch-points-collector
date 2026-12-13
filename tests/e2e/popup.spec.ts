@@ -57,6 +57,19 @@ test("installed popup, preferences and automatic claims across tabs", async ({},
     await popup.getByRole("button", { name: "Channel" }).click();
     await popup.getByRole("button", { name: "Channel" }).click();
     await expect(popup.locator("tbody th")).toHaveText(["two", "one"]);
+    const stream = tabs[0]!;
+    await stream.locator(".community-points-summary").evaluate((root) => {
+      const balance = document.createElement("span");
+      balance.dataset.testSelector = "balance-string";
+      balance.textContent = "800";
+      root.append(balance);
+    });
+    const row = popup.getByRole("row").filter({ hasText: "one" });
+    await expect(row.getByText("800", { exact: true })).toBeVisible();
+    await stream
+      .locator('[data-test-selector="balance-string"]')
+      .evaluate((el) => (el.textContent = "860"));
+    await expect(row.getByText("60", { exact: true })).toBeVisible();
     await toggle.uncheck();
     await expect(popup.locator("#status")).toHaveText("Paused");
     await popup.reload();

@@ -23,9 +23,15 @@ pnpm build:all
 
 Reload any open Twitch tabs after installing or updating. Auto-claiming starts enabled.
 
+## Reading the dashboard
+
+The popup compares exact balances visible in chat. Up and Down include any observed change, including passive points, subscriber bonuses, refunds and spending. Use the period selector for the last hour, today, seven days or all time. Mini charts show seven days of increases. Attempts always count automatic clicks separately.
+
+The first reading sets a baseline. Rounded balances (such as 12K), missed updates and changes while paused can leave gaps. These figures cannot identify the cause of a change or confirm what a click earned. Accounts using the same browser profile share local statistics.
+
 ## Privacy and permissions
 
-The extension runs only on `https://www.twitch.tv/*`. It uses the browser’s `storage` permission to keep your preference, overall totals and per-channel names, attempt counts and latest click times on this device. It has no analytics or external servers. See the [privacy policy](PRIVACY.md).
+The extension runs only on `https://www.twitch.tv/*`. It uses the browser’s `storage` permission to keep your preference, channel names, click statistics, last observed balances and changes over time on this device. It has no analytics or external servers. See the [privacy policy](PRIVACY.md).
 
 ## Limitations
 

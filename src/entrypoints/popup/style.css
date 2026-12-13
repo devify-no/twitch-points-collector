@@ -1,7 +1,7 @@
 @import "../../styles/tokens.css";
 body {
   margin: 0;
-  width: 400px;
+  width: 600px;
   box-sizing: border-box;
   padding: var(--lg);
   font: var(--font);
@@ -133,7 +133,7 @@ h2 {
   font: inherit;
 }
 .scroll {
-  max-height: 194px;
+  max-height: 158px;
   overflow: auto;
   margin-top: var(--sm);
 }
@@ -152,7 +152,7 @@ td {
 }
 th:first-child {
   text-align: left;
-  width: 42%;
+  width: 23%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -194,4 +194,43 @@ td span {
   height: 3px;
   border-radius: 3px;
   margin: 2px 0 0 auto;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+select {
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--sm);
+  padding: 3px var(--sm);
+}
+#movement {
+  color: var(--accent);
+  font-weight: 600;
+  margin: var(--sm) 0;
+}
+#explain {
+  margin: var(--sm) 0 0;
+}
+.history {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 12px;
+  margin-top: 3px;
+}
+.history i {
+  width: 7px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+td {
+  overflow-wrap: anywhere;
+}
+td:nth-child(3) {
+  color: var(--success);
 }

@@ -1,3 +1,4 @@
+import { channelFromUrl } from "../lib/channels";
 import { stats } from "../lib/storage";
 import { message, recorder } from "../lib/state";
 export default defineBackground(() => {
@@ -14,7 +15,7 @@ export default defineBackground(() => {
       !message(data)
     )
       return;
-    void record(data.id).then(
+    void record(data.id, channelFromUrl(sender.url)).then(
       () => reply(true),
       () => reply(false),
     );

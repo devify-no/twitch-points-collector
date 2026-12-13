@@ -1,4 +1,7 @@
+import { readChannels, type Channel } from "./channels";
 export type Stats = {
+  version?: 2;
+  channels?: Channel[];
   attempts: number;
   latest: number | null;
   recent?: string[];
@@ -7,7 +10,8 @@ export const empty: Stats = { attempts: 0, latest: null };
 export const enabledByDefault = true;
 export function normalize(value: unknown): Stats {
   if (!value || typeof value !== "object") return empty;
-  const { attempts, latest, recent } = value as Partial<Stats>;
+  const { attempts, latest, recent, version, channels } =
+    value as Partial<Stats>;
   if (
     typeof attempts !== "number" ||
     !Number.isSafeInteger(attempts) ||
@@ -16,6 +20,9 @@ export function normalize(value: unknown): Stats {
     return empty;
   return {
     attempts,
+    ...(version === 2
+      ? { version, channels: readChannels(channels, attempts) }
+      : {}),
     ...(Array.isArray(recent)
       ? { recent: recent.filter(validId).slice(-32) }
       : {}),
@@ -33,15 +40,36 @@ export function recorder(
   write: (s: Stats) => Promise<void>,
 ) {
   let queue = Promise.resolve();
-  return (id: string) => {
+  return (id: string, name?: string) => {
     const operation = queue.then(async () => {
-      const current = normalize(await read());
+      const stored = await read();
+      if (
+        stored &&
+        typeof stored === "object" &&
+        "version" in stored &&
+        stored.version !== 2 &&
+        stored.version !== 1
+      )
+        throw Error("Unsupported stats version");
+      const current = normalize(stored);
       const recent = current.recent ?? [];
       if (recent.includes(id)) return;
       // Commit the receipt and count together so a lost reply is safe to retry.
+      // Legacy totals have no channel attribution. Start the breakdown on the first new click.
+      const channels = current.channels ?? [];
+      const latest = Date.now();
+      if (name) {
+        const row = channels.find((entry) => entry.name === name);
+        if (row) {
+          row.attempts++;
+          row.latest = latest;
+        } else channels.push({ name, attempts: 1, latest });
+      }
       await write({
+        version: 2,
+        channels,
         attempts: current.attempts + 1,
-        latest: Date.now(),
+        latest,
         recent: [...recent.slice(-31), id],
       });
     });

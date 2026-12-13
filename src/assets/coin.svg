@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="16" fill="#362372"/>
-<circle cx="32" cy="32" r="23" fill="#ffca59"/>
-<path fill="#fff1b7" d="M10 32a22 22 0 0 1 44 0Q35 18 10 32"/>
-<path d="M32 15Q34 30 49 32Q34 34 32 49Q30 34 15 32Q30 30 32 15" fill="#362372"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080"><defs><style>.cls-1{fill:#351379}.cls-2{fill:#a778ff}.cls-3{fill:#7133ef}.cls-4{fill:#ddc6ff}.cls-5{fill:#5721cf}.cls-6{fill:#8852ff}.cls-7{fill:#ffffff}</style></defs><title>Artboard 1</title><g id="Layer_1" data-name="Layer 1"><polygon points="542.134,20.277 1020.237,274.269 1020.237,805.731 542.134,1059.723 64.032,805.731 64.032,274.269" class="cls-1"/><polygon points="542.134,20.277 1020.237,274.269 1020.237,716.087 542.134,970.079 64.032,716.087 64.032,274.269" class="cls-2"/><polygon points="542.134,139.802 909.249,336.166 909.249,654.19 542.134,850.553 175.02,654.19 175.02,336.166" class="cls-3"/><polygon points="64.032,274.269 542.134,20.277 542.134,139.802 175.02,336.166" class="cls-4"/><polygon points="64.032,716.087 175.02,654.19 542.134,850.553 909.249,654.19 1020.237,716.087 542.134,970.079" class="cls-5"/><polygon points="909.249,336.166 1020.237,274.269 1020.237,716.087 909.249,654.19" class="cls-6"/><polygon points="631.779,180.356 569.881,410.87 823.874,410.87 448.221,810 514.387,579.486 260.395,579.486" class="cls-7"/></g></svg>

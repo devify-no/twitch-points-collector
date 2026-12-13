@@ -1,7 +1,7 @@
 @import "../../styles/tokens.css";
 body {
   margin: 0;
-  width: 328px;
+  width: 400px;
   box-sizing: border-box;
   padding: var(--lg);
   font: var(--font);
@@ -44,7 +44,7 @@ label {
   font: inherit;
   font-weight: 600;
 }
-input {
+#enabled {
   appearance: none;
   flex: none;
   margin: 0;
@@ -55,7 +55,7 @@ input {
   padding: 3px;
   cursor: pointer;
 }
-input:before {
+#enabled:before {
   display: block;
   content: "";
   background: var(--surface);
@@ -63,10 +63,10 @@ input:before {
   height: 16px;
   border-radius: 50%;
 }
-input:checked {
+#enabled:checked {
   background: var(--accent);
 }
-input:checked:before {
+#enabled:checked:before {
   margin-left: auto;
 }
 :focus-visible {
@@ -105,7 +105,93 @@ footer {
   padding: 0 3px;
 }
 @media (forced-colors: active) {
-  input {
+  #enabled {
     appearance: auto;
   }
+}
+h2 {
+  font-size: 15px;
+  margin: 0;
+}
+#count {
+  color: var(--accent);
+  margin-left: var(--sm);
+  font-variant-numeric: tabular-nums;
+}
+#notice {
+  margin: var(--sm) 0 0;
+}
+[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: var(--md);
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--sm);
+  padding: var(--sm) var(--md);
+  font: inherit;
+}
+.scroll {
+  max-height: 194px;
+  overflow: auto;
+  margin-top: var(--sm);
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+th:first-child {
+  text-align: left;
+  width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+button {
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: 600 12px system-ui;
+}
+button:focus-visible {
+  outline-offset: -1px;
+}
+[aria-sort] button,
+button:hover {
+  color: var(--accent);
+}
+[aria-sort="descending"] button:after {
+  content: " ↓";
+}
+[aria-sort="ascending"] button:after {
+  content: " ↑";
+}
+td:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+td span {
+  display: block;
+  background: var(--accent);
+  height: 3px;
+  border-radius: 3px;
+  margin: 2px 0 0 auto;
 }

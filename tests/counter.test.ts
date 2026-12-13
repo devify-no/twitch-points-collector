@@ -44,7 +44,10 @@ it.each(["normal", "lost reply", "failed write", "unavailable worker"])(
       id: "test",
       tab: { id: 3 },
       frameId: 0,
-      url: "https://www.twitch.tv/fixture",
+      url:
+        mode === "lost reply"
+          ? "https://www.twitch.tv/moderator/Fixture"
+          : "https://www.twitch.tv/fixture",
     };
     const runtime = {
       id: "test",
@@ -113,6 +116,8 @@ it.each(["normal", "lost reply", "failed write", "unavailable worker"])(
       expect(ui.querySelector("#total")?.textContent).toBe("1"),
     );
     expect(ui.querySelector("#latest")?.textContent).not.toBe("Never");
+    expect(ui.querySelector("tbody th")?.textContent).toBe("fixture");
+    expect(ui.querySelector("tbody td")?.textContent).toBe("1");
     const reopened = popup();
     vi.stubGlobal("document", reopened);
     vi.resetModules();

@@ -10,7 +10,7 @@ The collector marks each button before clicking it. It skips replacement buttons
 
 ## Counting attempts
 
-Each click produces a random attempt ID. The background script checks the sender, frame, origin and message format, then serialises writes across tabs. Each update reads the stored total and saves the new total, timestamp and last 32 IDs together.
+Each click produces a random attempt ID. The background script checks the sender, frame, origin and message format, then serialises writes across tabs. The background derives a channel name from either `/<channel>` or `/moderator/<channel>` in the sender URL. Unrecognised paths count toward the total only. The first new click upgrades the unversioned statistics payload to version 2 without assigning historical clicks to channels. The storage key stays the same. Each update reads the stored total and saves the new total, timestamp and last 32 IDs together.
 
 If a response is lost, the content script resends the same ID once after 250 ms. The background script recognises recent IDs even after a restart. Retrying a message never repeats the click. If both deliveries fail, the popup may undercount.
 

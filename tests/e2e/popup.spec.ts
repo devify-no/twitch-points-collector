@@ -53,6 +53,10 @@ test("installed popup, preferences and automatic claims across tabs", async ({},
       }),
     );
     await expect(popup.locator("#total")).toHaveText("2");
+    await expect(popup.locator("tbody th")).toHaveText(["one", "two"]);
+    await popup.getByRole("button", { name: "Channel" }).click();
+    await popup.getByRole("button", { name: "Channel" }).click();
+    await expect(popup.locator("tbody th")).toHaveText(["two", "one"]);
     await toggle.uncheck();
     await expect(popup.locator("#status")).toHaveText("Paused");
     await popup.reload();
@@ -69,6 +73,10 @@ test("installed popup, preferences and automatic claims across tabs", async ({},
       await expect(page.locator("[data-clicks]")).toHaveCount(1);
       await expect(page.locator("#free")).toHaveAttribute("data-clicks", "1");
     }
+    await expect(popup.locator("tbody td:first-of-type")).toHaveText([
+      "2",
+      "2",
+    ]);
     await expect(popup.locator("#latest")).not.toHaveText("Never");
   } finally {
     await context.close();

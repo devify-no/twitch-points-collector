@@ -33,6 +33,33 @@
           </div>
         </dl>
       </section>
+      <section aria-labelledby="breakdown">
+        <h2 id="breakdown">By channel <span id="count"></span></h2>
+        <div id="tools" hidden>
+          <input
+            type="search"
+            aria-label="Filter channels"
+            placeholder="Find a channel"
+          />
+        </div>
+        <div class="scroll" hidden>
+          <table aria-labelledby="breakdown">
+            <thead>
+              <tr>
+                <th scope="col"><button data-key="name">Channel</button></th>
+                <th scope="col">
+                  <button data-key="attempts">Attempts</button>
+                </th>
+                <th scope="col">
+                  <button data-key="latest">Last click</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="notice" role="status">Loading…</p>
+      </section>
     </main>
     <footer>
       <span>Stored on this device</span

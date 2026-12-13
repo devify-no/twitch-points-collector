@@ -172,6 +172,8 @@ it("recovers after a failed storage write", async () => {
   await expect(record(crypto.randomUUID())).rejects.toThrow("write failed");
   await record(crypto.randomUUID());
   expect(write).toHaveBeenLastCalledWith({
+    version: 2,
+    channels: [],
     attempts: 1,
     latest: expect.any(Number),
     recent: [expect.any(String)],

@@ -25,7 +25,7 @@ Reload any open Twitch tabs after installing or updating. Auto-claiming starts e
 
 ## Privacy and permissions
 
-The extension runs only on `https://www.twitch.tv/*`. It uses the browser’s `storage` permission to keep your preference and attempt history on this device. It has no analytics or external servers. See the [privacy policy](PRIVACY.md).
+The extension runs only on `https://www.twitch.tv/*`. It uses the browser’s `storage` permission to keep your preference, overall totals and per-channel names, attempt counts and latest click times on this device. It has no analytics or external servers. See the [privacy policy](PRIVACY.md).
 
 ## Limitations
 

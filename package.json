@@ -24,11 +24,13 @@
     "icons": "node scripts/icons.mjs",
     "test": "vitest run tests/*.test.ts",
     "test:e2e": "playwright test",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build:all && pnpm test:e2e"
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build:all && pnpm test:e2e",
+    "screenshots": "node scripts/store/screenshots.mjs"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
     "eslint": "9.39.4",
+    "linkedom": "0.18.15",
     "playwright": "1.58.2",
     "prettier": "3.10.2",
     "sharp": "0.35.6",
@@ -37,8 +39,7 @@
     "vite": "^8.1.5",
     "vitest": "3.2.4",
     "web-ext": "^10.5.0",
-    "wxt": "^0.21.3",
-    "linkedom": "0.18.15"
+    "wxt": "^0.21.3"
   },
   "packageManager": "pnpm@10.33.0",
   "license": "MIT"

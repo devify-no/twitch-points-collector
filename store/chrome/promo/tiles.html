@@ -1,0 +1,188 @@
+<!doctype html><meta charset="utf-8" /><title>
+  Channel Points Collector • Chrome Web Store
+</title>
+<style>
+  body {
+    background: #12101b;
+    color: #eee;
+    font: 16px system-ui;
+    margin: 32px;
+  }
+  canvas {
+    display: block;
+    max-width: 100%;
+    margin: 24px 0;
+  }
+</style>
+<main>Rendering…</main>
+<script>
+  const icon = new Image();
+  icon.src =
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTA4MCAxMDgwIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzM1MTM3OX0uY2xzLTJ7ZmlsbDojYTc3OGZmfS5jbHMtM3tmaWxsOiM3MTMzZWZ9LmNscy00e2ZpbGw6I2RkYzZmZn0uY2xzLTV7ZmlsbDojNTcyMWNmfS5jbHMtNntmaWxsOiM4ODUyZmZ9LmNscy03e2ZpbGw6I2ZmZmZmZn08L3N0eWxlPjwvZGVmcz48dGl0bGU+QXJ0Ym9hcmQgMTwvdGl0bGU+PGcgaWQ9IkxheWVyXzEiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+PHBvbHlnb24gcG9pbnRzPSI1NDIuMTM0LDIwLjI3NyAxMDIwLjIzNywyNzQuMjY5IDEwMjAuMjM3LDgwNS43MzEgNTQyLjEzNCwxMDU5LjcyMyA2NC4wMzIsODA1LjczMSA2NC4wMzIsMjc0LjI2OSIgY2xhc3M9ImNscy0xIi8+PHBvbHlnb24gcG9pbnRzPSI1NDIuMTM0LDIwLjI3NyAxMDIwLjIzNywyNzQuMjY5IDEwMjAuMjM3LDcxNi4wODcgNTQyLjEzNCw5NzAuMDc5IDY0LjAzMiw3MTYuMDg3IDY0LjAzMiwyNzQuMjY5IiBjbGFzcz0iY2xzLTIiLz48cG9seWdvbiBwb2ludHM9IjU0Mi4xMzQsMTM5LjgwMiA5MDkuMjQ5LDMzNi4xNjYgOTA5LjI0OSw2NTQuMTkgNTQyLjEzNCw4NTAuNTUzIDE3NS4wMiw2NTQuMTkgMTc1LjAyLDMzNi4xNjYiIGNsYXNzPSJjbHMtMyIvPjxwb2x5Z29uIHBvaW50cz0iNjQuMDMyLDI3NC4yNjkgNTQyLjEzNCwyMC4yNzcgNTQyLjEzNCwxMzkuODAyIDE3NS4wMiwzMzYuMTY2IiBjbGFzcz0iY2xzLTQiLz48cG9seWdvbiBwb2ludHM9IjY0LjAzMiw3MTYuMDg3IDE3NS4wMiw2NTQuMTkgNTQyLjEzNCw4NTAuNTUzIDkwOS4yNDksNjU0LjE5IDEwMjAuMjM3LDcxNi4wODcgNTQyLjEzNCw5NzAuMDc5IiBjbGFzcz0iY2xzLTUiLz48cG9seWdvbiBwb2ludHM9IjkwOS4yNDksMzM2LjE2NiAxMDIwLjIzNywyNzQuMjY5IDEwMjAuMjM3LDcxNi4wODcgOTA5LjI0OSw2NTQuMTkiIGNsYXNzPSJjbHMtNiIvPjxwb2x5Z29uIHBvaW50cz0iNjMxLjc3OSwxODAuMzU2IDU2OS44ODEsNDEwLjg3IDgyMy44NzQsNDEwLjg3IDQ0OC4yMjEsODEwIDUxNC4zODcsNTc5LjQ4NiAyNjAuMzk1LDU3OS40ODYiIGNsYXNzPSJjbHMtNyIvPjwvZz48L3N2Zz4=";
+  function render(w) {
+    const c = document.createElement("canvas"),
+      g = c.getContext("2d"),
+      wide = w === 1400;
+    c.width = w * 3;
+    c.height = 560 * 3;
+    c.style.width = w / 2 + "px";
+    g.scale(3, 3);
+    g.translate(w / 2, 280);
+    function gradient(a, stops) {
+      stops.forEach(([p, s]) => a.addColorStop(p, s));
+      return a;
+    }
+    function glow(x, y, r, color) {
+      g.fillStyle = gradient(g.createRadialGradient(x, y, 0, x, y, r), [
+        [0, color],
+        [1, "transparent"],
+      ]);
+      g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    g.fillStyle = gradient(g.createLinearGradient(-w / 2, -280, w / 2, 280), [
+      [0, "#1a1038"],
+      [0.53, "#392090"],
+      [1, "#5224bd"],
+    ]);
+    g.fillRect(-w / 2, -280, w, 560);
+    glow(0, -50, 440, "#8855ffb0");
+    glow(w / 2, 280, 520, "#210d63a0");
+    for (let i = 0; i < 10; i++) {
+      const r = 226 + 54 * i;
+      g.beginPath();
+      for (let j = 0; j < 6; j++) {
+        const a = (j * Math.PI) / 3;
+        g.lineTo(Math.sin(a) * r, Math.cos(a) * r);
+      }
+      g.closePath();
+      g.strokeStyle = "rgba(215,195,255," + (0.055 + i * 0.009) + ")";
+      g.lineWidth = 2;
+      g.stroke();
+    }
+    const spread = wide ? 1.26 : 0.92;
+    function orbit(start, end, alpha, thickness, offset = 0) {
+      g.save();
+      g.scale(spread, 1);
+      g.rotate(-0.255);
+      g.beginPath();
+      g.ellipse(0, 0, 562 + offset, 105 + offset, 0, start, end);
+      g.lineWidth = thickness;
+      g.strokeStyle = gradient(g.createLinearGradient(-560, 0, 560, 0), [
+        [0, "#ad80ff00"],
+        [0.23, "#d7c2ff"],
+        [0.48, "#ffffff"],
+        [0.78, "#d7c2ff"],
+        [1, "#c7a6ff00"],
+      ]);
+      g.globalAlpha = alpha;
+      g.stroke();
+      g.restore();
+    }
+    orbit(0, Math.PI * 2, 0.45, 3);
+    orbit(0, Math.PI * 2, 0.17, 2, 18);
+    function spark(x, y, r, color) {
+      g.save();
+      g.translate(x, y);
+      g.fillStyle = color;
+      g.beginPath();
+      g.moveTo(0, -r);
+      for (let i = 0; i < 4; i++) {
+        g.quadraticCurveTo(r * 0.1, -r * 0.1, r, 0);
+        g.rotate(Math.PI / 2);
+      }
+      g.fill();
+      g.restore();
+    }
+    function coin(x, y, r, angle, tilt) {
+      x *= spread;
+      g.save();
+      g.translate(x, y);
+      g.rotate(angle);
+      g.scale(tilt, 1);
+      function disk(y, r, col) {
+        g.beginPath();
+        g.arc(0, y, r, 0, Math.PI * 2);
+        g.fillStyle = col;
+        g.fill();
+      }
+      g.shadowColor = "#18084fa0";
+      g.shadowBlur = r * 1.35;
+      g.shadowOffsetY = 25;
+      disk(0.15 * r, r, "#c06522");
+      g.shadowColor = "transparent";
+      disk(0.08 * r, r, "#ed8729");
+      disk(
+        0,
+        r,
+        gradient(g.createLinearGradient(0, -r, 0, r), [
+          [0, "#fffaaf"],
+          [1, "#ffb631"],
+        ]),
+      );
+      disk(0, 0.82 * r, "#ee921b");
+      disk(
+        0.045 * r,
+        0.8 * r,
+        gradient(g.createLinearGradient(0, -r, 0, r), [
+          [0, "#ffda57"],
+          [1, "#ffaf1b"],
+        ]),
+      );
+      spark(0, 2, 0.64 * r, "#d77720");
+      spark(0, -1, 0.61 * r, "#fff7c0");
+      g.restore();
+    }
+    coin(-294, 95, 54, -0.34, 0.83);
+    coin(294, -100, 58, 0.38, 0.84);
+    if (wide) {
+      coin(-468, 21, 30, 0.5, 0.7);
+      coin(464, 13, 34, -0.6, 0.68);
+    }
+    for (const [x, y, s] of [
+      [-226, -122, 16],
+      [223, 113, 19],
+      [-375, -44, 11],
+      [381, 41, 10],
+      [-197, 159, 8],
+      [182, -166, 8],
+      [-520, 169, 14],
+      [525, -161, 14],
+    ])
+      spark(x * spread, y, s, "#f9f4ff");
+    g.save();
+    g.scale(1, 0.15);
+    glow(0, 1450, 190, "#140637b0");
+    g.restore();
+    const size = wide ? 374 : 386;
+    g.shadowColor = "#15073c80";
+    g.shadowBlur = 80;
+    g.shadowOffsetY = 42;
+    g.drawImage(icon, -size / 2, -size / 2 - 5, size, size);
+    g.shadowColor = "transparent";
+    document.body.append(c);
+    return c;
+  }
+  async function start() {
+    await icon.decode();
+    for (const [i, w] of [880, 1400].entries()) {
+      const c = render(w);
+      const out = document.createElement("canvas");
+      out.width = i ? 1400 : 440;
+      out.height = i ? 560 : 280;
+      const ctx = out.getContext("2d", { alpha: false });
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(c, 0, 0, out.width, out.height);
+      const a = document.createElement("a");
+      a.style.color = "#ded1ff";
+      a.download = i ? "marquee-1400x560.png" : "small-440x280.png";
+      a.href = out.toDataURL();
+      a.textContent = "Download " + a.download;
+      document.body.append(a);
+    }
+    document.querySelector("main").textContent =
+      "Chrome Web Store • Channel Points Collector";
+  }
+  start().catch(
+    (e) => (document.querySelector("main").textContent = e.message),
+  );
+</script>

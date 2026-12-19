@@ -31,7 +31,7 @@
     "@types/node": "26.6.12",
     "eslint": "9.39.4",
     "linkedom": "0.18.15",
-    "playwright": "1.58.2",
+    "playwright": "1.66.0",
     "prettier": "3.10.2",
     "sharp": "0.35.6",
     "typescript": "^5.9.3",

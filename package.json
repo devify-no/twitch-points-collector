@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "eslint": "9.39.4",
+    "eslint": "10.17.0",
     "linkedom": "0.18.15",
     "playwright": "1.58.2",
     "prettier": "3.10.2",
